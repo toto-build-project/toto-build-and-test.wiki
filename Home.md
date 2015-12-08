@@ -41,10 +41,10 @@ See an example metadata generation by running:  ./runme
 
 ### Project Structure
 The files are structured as: <br>
-\<base_dir\> -- main code files are located in the base directory <br>
-\<base_dir\>/examples -- sample example cases for project execution <br>
-default_policy.json -- contains the project’s default policy <br>
-metadata.json -- contains the generated json from build/test
+* \<base_dir\> -- main code files are located in the base directory <br>
+* \<base_dir\>/examples -- sample example cases for project execution <br>
+* default_policy.json -- contains the project’s default policy <br>
+* metadata.json -- contains the generated json from build/test
 
 ### Toto Usage
 In order to use Toto, the policy file needs to be configured. See section X. Policy File for more information regarding configuring it. If there are no particular constraints, the default policy file can be used out of the box. To run Toto, simply run the program using python while passing in a string as an argument that would contain the shell command used to either build or test your software. 
