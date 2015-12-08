@@ -23,11 +23,11 @@ If the end-user finds that the testing verification baseline has changed to skew
 For the architecture of the metadata signatures, we decided to use the TUF libraries.  Currently, TUF provides modules that support the signing of metadata such as generating keys, creating signatures and verifying signatures.  The Toto signing architecture will support signing with keys based on RSA256. For simplicity, we will not use the signature roles that TUF uses. 
 
 ### Threat Modeling
-**Problem: **How do we make sure that the necessary build constraints and tests are enforced?
-**Solution: **A policy file is included that will contain all the constraints that need to be met in order for the build or tests to pass. See section X. Policy File for more information.
+**Problem:** How do we make sure that the necessary build constraints and tests are enforced?
+**Solution:** A policy file is included that will contain all the constraints that need to be met in order for the build or tests to pass. See section X. Policy File for more information.
 
 **Problem:** How will the end user know whether the software has been tested sufficiently?
-**Solution: **The metadata generated for the build or tests of the software will aggregate the number of successes, failures, and warnings that were produced during the building or testing of the software. The user can then determine based on these statistics whether or not the software is safe to use.
+**Solution:** The metadata generated for the build or tests of the software will aggregate the number of successes, failures, and warnings that were produced during the building or testing of the software. The user can then determine based on these statistics whether or not the software is safe to use.
 
 Problem: How do we make sure that the metadata is not falsified by a malicious attacker?
 Solution: All of the metadata that is generated will be signed with the signatures included into the metadata file. The Toto framework can then verify if the signatures are valid for the metadata. See section V. Signing Architecture for more information.
