@@ -1,5 +1,3 @@
-<iframe src="https://docs.google.com/document/d/10ul5R_7rIoqduPoDZ_Ms8HBMM338CjSujB6xJI5Bhhk/pub?embedded=true"></iframe>
-
 
 # Toto Project: Verification of Build and Test Phase
 
@@ -27,10 +25,13 @@ For the architecture of the metadata signatures, we decided to use the TUF libra
 ### Threat Modeling
 Problem: How do we make sure that the necessary build constraints and tests are enforced?
 Solution: A policy file is included that will contain all the constraints that need to be met in order for the build or tests to pass. See section X. Policy File for more information.
+
 Problem: How will the end user know whether the software has been tested sufficiently?
 Solution: The metadata generated for the build or tests of the software will aggregate the number of successes, failures, and warnings that were produced during the building or testing of the software. The user can then determine based on these statistics whether or not the software is safe to use.
+
 Problem: How do we make sure that the metadata is not falsified by a malicious attacker?
 Solution: All of the metadata that is generated will be signed with the signatures included into the metadata file. The Toto framework can then verify if the signatures are valid for the metadata. See section V. Signing Architecture for more information.
+
 Problem: How will we make sure that the metadata is signed by a trusted organization?
 Possible Solution: A public key infrastructure can be implemented in which Toto will act as a validation authority. Toto will maintain a storage of key ids along with public keys for different trusted organizations. A possible solution for storage could be an online database. Each organization that wants to be publicly verifiable will have to have their keys registered with Toto. To sign metadata, the organization that is running the build or the tests will sign the metadata with their own private key. To verify the metadata publicly, Toto will check if the key id and public key is contained in its storage of keys as well as verifying the metadata and signature using the public key. This solution is currently not implemented in Toto but it may be integrated in the future along with the other phases within the Toto framework. 
 
