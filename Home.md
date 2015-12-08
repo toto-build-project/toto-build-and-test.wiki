@@ -53,9 +53,9 @@ In order to use Toto, the policy file needs to be configured. See section X. Pol
 python main.py “[command goes here]” --infile [file passed to command] --policy [alternate policy file] 
 
 ###### Arguments:  
-command - Mandatory field.  Argument contains executing command
-infile - Optional field.  Argument is passed to the command for execution
-policy - Optional field.  Default is “default_policy.json”, otherwise alternate policy specified here 
+* command - Mandatory field.  Argument contains executing command <br>
+* infile - Optional field.  Argument is passed to the command for execution <br>
+* policy - Optional field.  Default is “default_policy.json”, otherwise alternate policy specified here 
 
 ### Policy File
 The policy file enables an organization to specify the constraints for the type of configuration and parameters that need to be in place for its software builds and tests. In addition, keywords for the parser to determine success, failure, and warnings can be specified so that they are more catered to the specific build or test that is being run. The policy file is in JSON format. If a constraint is not applicable then it is assigned null, otherwise, the expected value for the constraint is included. The default format for the policy file is shown below:
