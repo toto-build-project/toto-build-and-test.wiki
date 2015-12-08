@@ -40,10 +40,10 @@ Setup by running:  "python setup.py install" and "pip install -r requirements.tx
 See an example metadata generation by running:  ./runme
 
 ### Project Structure
-The files are structured as:
-<base_dir> -- main code files are located in the base directory
-<base_dir>/examples -- sample example cases for project execution
-default_policy.json -- contains the project’s default policy
+The files are structured as: <br>
+\<base_dir\> -- main code files are located in the base directory <br>
+\<base_dir\>/examples -- sample example cases for project execution <br>
+default_policy.json -- contains the project’s default policy <br>
 metadata.json -- contains the generated json from build/test
 
 ### Toto Usage
