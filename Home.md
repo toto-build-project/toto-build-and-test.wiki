@@ -36,7 +36,7 @@ For the architecture of the metadata signatures, we decided to use the TUF libra
 **Possible Solution:** A public key infrastructure can be implemented in which Toto will act as a validation authority. Toto will maintain a storage of key ids along with public keys for different trusted organizations. A possible solution for storage could be an online database. Each organization that wants to be publicly verifiable will have to have their keys registered with Toto. To sign metadata, the organization that is running the build or the tests will sign the metadata with their own private key. To verify the metadata publicly, Toto will check if the key id and public key is contained in its storage of keys as well as verifying the metadata and signature using the public key. This solution is currently not implemented in Toto but it may be integrated in the future along with the other phases within the Toto framework. 
 
 ### Setup Instructions
-Setup by running:  python setup.py install and "pip install -r requirements.txt" 
+Setup by running:  "python setup.py install" and "pip install -r requirements.txt" 
 See an example metadata generation by running:  ./runme
 
 ### Project Structure
