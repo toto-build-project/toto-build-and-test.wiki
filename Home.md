@@ -10,18 +10,18 @@
 
 
 
-Toto’s Purpose
+### Toto’s Purpose
 Toto aims to improve the security of the entire software development process by recording and verifying the metadata produced throughout the process. We are designing a tool with the goal of making it easier to verify that the build was executed securely and that appropriate testing was performed. This would help to assure an end user that the code can be trusted and might improve the ease of detection of compromised build systems, such as the hack on Apple’s Xcode[1].  
 The build of a piece of software will generate output and/or log data containing details of the build process, which our tool will capture for the end-user. A similar process will be implemented for testing, capturing the relevant details for each test that is run. In all cases, the information our tool captures will be converted to specific metadata canonical JSON format and written to a file. 
 
-Verification of Build
+### Verification of Build
     Information about a piece of software’s build process can strongly influence the end-user’s faith in the software’s reliability and authenticity. As such, our tool will provide signed metadata files (in the JSON format similar to that of the TUF project) detailing certain key points of information. Our tool will parse the specification files (e.g. makefile) of common build systems, like Maven or Make, as well as the build output, and extract relevant information, such as a build timestamp, version information, programming language, compiler, as well as build environment details (e.g. host operating system). This parsed information will then be passed to our central module which will generate and sign a JSON file in the appropriate format.
 
 Verification of Test
 Capturing test results is critical to the development process. The output from tests confirms an application’s expected behavior with actual behavior. This portion of our framework focuses on consolidating data from application tests and describing the results in JSON format. Similar to the build process, our tool will parse the output of the tests performed and pass the pertinent details to the central module to produce and sign the JSON file. Producing this metadata attests that the software has been through the testing cycle with the specified software, allowing a baseline of the successes and failures to be recorded.
 If the end-user finds that the testing verification baseline has changed to skew towards failures, or that certain tests were not even performed, he/she may consider this software version to be potentially unstable or untrusted and he/she may decide to pass over this version and to wait for a different release of the software.
 
-Signing Architecture
+### Signing Architecture
 For the architecture of the metadata signatures, we decided to use the TUF libraries.  Currently, TUF provides modules that support the signing of metadata such as generating keys, creating signatures and verifying signatures.  The Toto signing architecture will support signing with keys based on RSA256. For simplicity, we will not use the signature roles that TUF uses. 
 
 Threat Modeling
