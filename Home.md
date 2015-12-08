@@ -27,7 +27,7 @@ For the architecture of the metadata signatures, we decided to use the TUF libra
 
 ### VI. Threat Modeling
 **Problem:** How do we make sure that the necessary build constraints and tests are enforced?
-**Solution:** A policy file is included that will contain all the constraints that need to be met in order for the build or tests to pass. See section 10. Policy File for more information.
+**Solution:** A policy file is included that will contain all the constraints that need to be met in order for the build or tests to pass. See section X. Policy File for more information.
 
 **Problem:** How will the end user know whether the software has been tested sufficiently?
 **Solution:** The metadata generated for the build or tests of the software will aggregate the number of successes, failures, and warnings that were produced during the building or testing of the software. The user can then determine based on these statistics whether or not the software is safe to use.
@@ -89,6 +89,8 @@ The policy file enables an organization to specify the constraints for the type 
 ```
 
 
+
+***
 
 #### References:
 [1]http://researchcenter.paloaltonetworks.com/2015/09/novel-malware-xcodeghost-modifies-xcode-infects-apple-ios-apps-and-hits-app-store/
