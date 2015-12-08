@@ -17,14 +17,14 @@ The build of a piece of software will generate output and/or log data containing
 ### Verification of Build
     Information about a piece of software’s build process can strongly influence the end-user’s faith in the software’s reliability and authenticity. As such, our tool will provide signed metadata files (in the JSON format similar to that of the TUF project) detailing certain key points of information. Our tool will parse the specification files (e.g. makefile) of common build systems, like Maven or Make, as well as the build output, and extract relevant information, such as a build timestamp, version information, programming language, compiler, as well as build environment details (e.g. host operating system). This parsed information will then be passed to our central module which will generate and sign a JSON file in the appropriate format.
 
-Verification of Test
+### Verification of Test
 Capturing test results is critical to the development process. The output from tests confirms an application’s expected behavior with actual behavior. This portion of our framework focuses on consolidating data from application tests and describing the results in JSON format. Similar to the build process, our tool will parse the output of the tests performed and pass the pertinent details to the central module to produce and sign the JSON file. Producing this metadata attests that the software has been through the testing cycle with the specified software, allowing a baseline of the successes and failures to be recorded.
 If the end-user finds that the testing verification baseline has changed to skew towards failures, or that certain tests were not even performed, he/she may consider this software version to be potentially unstable or untrusted and he/she may decide to pass over this version and to wait for a different release of the software.
 
 ### Signing Architecture
 For the architecture of the metadata signatures, we decided to use the TUF libraries.  Currently, TUF provides modules that support the signing of metadata such as generating keys, creating signatures and verifying signatures.  The Toto signing architecture will support signing with keys based on RSA256. For simplicity, we will not use the signature roles that TUF uses. 
 
-Threat Modeling
+### Threat Modeling
 Problem: How do we make sure that the necessary build constraints and tests are enforced?
 Solution: A policy file is included that will contain all the constraints that need to be met in order for the build or tests to pass. See section X. Policy File for more information.
 Problem: How will the end user know whether the software has been tested sufficiently?
@@ -34,24 +34,24 @@ Solution: All of the metadata that is generated will be signed with the signatur
 Problem: How will we make sure that the metadata is signed by a trusted organization?
 Possible Solution: A public key infrastructure can be implemented in which Toto will act as a validation authority. Toto will maintain a storage of key ids along with public keys for different trusted organizations. A possible solution for storage could be an online database. Each organization that wants to be publicly verifiable will have to have their keys registered with Toto. To sign metadata, the organization that is running the build or the tests will sign the metadata with their own private key. To verify the metadata publicly, Toto will check if the key id and public key is contained in its storage of keys as well as verifying the metadata and signature using the public key. This solution is currently not implemented in Toto but it may be integrated in the future along with the other phases within the Toto framework. 
 
-Setup Instructions
+### Setup Instructions
 Setup by running:  python setup.py install 
 See an example metadata generation by running:  ./runme
 
-Project Structure
+### Project Structure
 The files are structured as:
 <base_dir> -- main code files are located in the base directory
 <base_dir>/examples -- sample example cases for project execution
 default_policy.json -- contains the project’s default policy
 metadata.json -- contains the generated json from build/test
 
-Toto Usage
+### Toto Usage
 In order to use Toto, the policy file needs to be configured. See section X. Policy File for more information regarding configuring it. If there are no particular constraints, the default policy file can be used out of the box. To run Toto, simply run the program using python while passing in a string as an argument that would contain the shell command used to either build or test your software. 
 
-For example:
+#### For example:
 python main.py “[command goes here]” --infile [file passed to command] --policy [alternate policy file] 
 
-Arguments:  
+#### Arguments:  
 command - Mandatory field.  Argument contains executing command
 infile - Optional field.  Argument is passed to the command for execution
 policy - Optional field.  Default is “default_policy.json”, otherwise alternate policy specified here 
