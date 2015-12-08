@@ -48,15 +48,15 @@ metadata.json -- contains the generated json from build/test
 ### Toto Usage
 In order to use Toto, the policy file needs to be configured. See section X. Policy File for more information regarding configuring it. If there are no particular constraints, the default policy file can be used out of the box. To run Toto, simply run the program using python while passing in a string as an argument that would contain the shell command used to either build or test your software. 
 
-#### For example:
+###### For example:
 python main.py “[command goes here]” --infile [file passed to command] --policy [alternate policy file] 
 
-#### Arguments:  
+###### Arguments:  
 command - Mandatory field.  Argument contains executing command
 infile - Optional field.  Argument is passed to the command for execution
 policy - Optional field.  Default is “default_policy.json”, otherwise alternate policy specified here 
 
-Policy File
+### Policy File
 The policy file enables an organization to specify the constraints for the type of configuration and parameters that need to be in place for its software builds and tests. In addition, keywords for the parser to determine success, failure, and warnings can be specified so that they are more catered to the specific build or test that is being run. The policy file is in JSON format. If a constraint is not applicable then it is assigned null, otherwise, the expected value for the constraint is included. The default format for the policy file is shown below:
 {     
 "constraints": {         
@@ -81,5 +81,5 @@ The policy file enables an organization to specify the constraints for the type 
 
 
 
-References:
+#### References:
 [1]http://researchcenter.paloaltonetworks.com/2015/09/novel-malware-xcodeghost-modifies-xcode-infects-apple-ios-apps-and-hits-app-store/
