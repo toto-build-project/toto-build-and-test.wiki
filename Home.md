@@ -4,8 +4,7 @@
 
 ### 1. Execution through Toto Project Build/Test Verification
 
-
-
+![](https://cloud.githubusercontent.com/assets/14291263/11646270/44d84422-9d2a-11e5-95d4-a17cf60a9076.png)
 
 
 ### 2. Toto’s Purpose
