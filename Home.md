@@ -45,10 +45,10 @@ For the architecture of the metadata signatures, we decided to use the TUF libra
 
 ### VIII. Project Structure
 The files are structured as: <br>
-* \<base_dir\> -- main code files are located in the base directory <br>
-* \<base_dir\>/examples -- sample example cases for project execution <br>
-* default_policy.json -- contains the project’s default policy <br>
-* metadata.json -- contains the generated json from build/test
+* \<base_dir\> - main code files are located in the base directory <br>
+* \<base_dir\>/examples - sample example cases for project execution <br>
+* default_policy.json - contains the project’s default policy <br>
+* metadata.json - contains the generated json from build/test
 
 
 ### IX. Toto Usage
