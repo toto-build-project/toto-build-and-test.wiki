@@ -55,7 +55,7 @@ The files are structured as: <br>
 In order to use Toto, the policy file needs to be configured. See section X. Policy File for more information regarding configuring it. If there are no particular constraints, the default policy file can be used out of the box. To run Toto, simply run the program using python while passing in a string as an argument that would contain the shell command used to either build or test your software. 
 
 ###### For example:
-python main.py “[command goes here]” --infile [file passed to command] --policy [alternate policy file] 
+python main.py “[command goes here]” --input [file passed to command] --policy [alternate policy file] 
 
 ###### Arguments:  
 * command - Mandatory field.  Argument contains executing command <br>
