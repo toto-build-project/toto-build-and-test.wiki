@@ -56,7 +56,7 @@ In order to use Toto, the policy file needs to be configured. See section X. Pol
 
 ###### For example:
 python main.py “[command goes here]” --input [file passed to command] --policy [alternate policy file] <br>
-* Sample C Example:  python main.py "cd examples/c_code_proj; ./makefile" 
+* Sample C example:  python main.py "cd examples/c_code_proj; ./makefile" 
 
 ###### Arguments:  
 * command - Mandatory field.  Argument contains executing command <br>
